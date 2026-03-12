@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Free Video Downloader</title>
+
+<meta name="description" content="Download YouTube, TikTok and Facebook videos free">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Universal Video Downloader</h1>
+
+<p>Télécharge vidéos YouTube, TikTok, Facebook, Instagram</p>
+
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+<input type="text" name="url" placeholder="Colle le lien de la vidéo">
+
+<button type="submit">Analyser la vidéo</button>
+
+</form>
+
+{% if video %}
+
+<div class="video-box">
+
+<img src="{{ video.thumbnail }}">
+
+<h2>{{ video.title }}</h2>
+
+<form action="/download" method="POST">
+
+<input type="hidden" name="url" value="{{ video.url }}">
+
+<select name="quality">
+
+<option value="mp3">MP3</option>
+
+<option value="720">720p</option>
+
+<option value="1080">1080p</option>
+
+</select>
+
+<button type="submit">Télécharger</button>
+
+</form>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
